@@ -1,0 +1,104 @@
+/* --- ESTILOS DA LISTA DE PRODUTOS --- */
+.lista-produtos { margin: 40px 20px; }
+.lista-produtos h3 { text-align: center; font-size: 2em; margin-bottom: 30px; color: #333; }
+.grelha { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+
+.cartao-produto {
+    background-color: white; border: 1px solid #e0e0e0; border-radius: 8px;
+    padding: 20px; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cartao-produto:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+
+/* --- A Caixa do Placeholder e as Futuras Imagens --- */
+.imagem-placeholder,
+.cartao-produto img {
+    width: 100%; /* A imagem vai ocupar 100% da largura do cartão atual */
+    height: auto;
+    aspect-ratio: 520 / 693; /* Mantém a proporção exata das suas fotos! */
+    object-fit: cover; /* Garante que o conteúdo preencha a caixa sem ficar esmagado */
+    
+    /* Os estilos visuais do placeholder para enquanto não há foto */
+    background-color: #f4f4f4;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+.preco { display: block; font-size: 1.5em; color: #0056b3; font-weight: bold; margin: 15px 0; }
+
+.btn-comprar {
+    display: inline-block; background-color: #0056b3; color: white; padding: 10px 20px;
+    text-decoration: none; border-radius: 5px; transition: background-color 0.3s;
+}
+.btn-comprar:hover { background-color: #004494; }
+
+/* Dark Mode da Grelha */
+body.dark-theme .lista-produtos h3 { color: #f0f0f0; }
+body.dark-theme .cartao-produto { background-color: #2a2a2a; border-color: #444; }
+body.dark-theme .imagem-placeholder { background-color: #1f1f1f; color: #666; }
+body.dark-theme .preco { color: #4da6ff; }
+body.dark-theme .btn-comprar { background-color: #b33900; }
+body.dark-theme .btn-comprar:hover { background-color: #8c2d00; }
+
+
+/* --- ESTILOS DO CARROSSEL DE PRODUTOS --- */
+.carrossel {
+    position: relative; /* Serve de âncora para as setas ficarem por cima da foto */
+    width: 100%;
+    border-radius: 5px;
+    overflow: hidden; /* Corta tudo que sair do quadrado */
+    margin-bottom: 15px;
+}
+
+.carrossel-imagens {
+    display: flex; /* Coloca as 3 fotos uma do lado da outra horizontalmente */
+    overflow-x: hidden; /* Esconde a barra de rolagem horizontal nativa */
+    scroll-snap-type: x mandatory; /* Obriga a foto a parar exatamente no meio, sem ficar pela metade */
+    scroll-behavior: smooth; /* Faz o deslizar ser suave */
+}
+
+/* Ajuste para as imagens/placeholders dentro do carrossel */
+.carrossel-imagens .imagem-placeholder,
+.carrossel-imagens img {
+    flex: 0 0 100%; /* Cada foto deve ocupar exatamente 100% da largura disponível, empurrando as outras para o lado */
+    scroll-snap-align: center; /* Ponto de encaixe da rolagem */
+    margin-bottom: 0; /* Remove a margem antiga porque o carrossel já tem margem */
+}
+
+/* --- ESTILO DOS BOTÕES DE SETA (< e >) --- */
+.btn-carrossel {
+    position: absolute;
+    top: 50%; /* Joga para o meio da altura */
+    transform: translateY(-50%); /* Centraliza perfeitamente */
+    background-color: rgba(185, 60, 60, 0.0); /* Fundo preto meio transparente */
+    color: rgb(255, 255, 255);
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 10px 14px;
+    border-radius: 35%;
+    transition: background-color 0.3s;
+    transition: font-size 0.3s;
+    z-index: 2; /* Garante que as setas ficam por cima da foto */
+
+    opacity: 0; /* Deixa o botão 100% transparente (invisível) */
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+.btn-carrossel:hover {
+
+    font-size: 20px;
+    background-color: rgba(185, 60, 60, 0.15); 
+
+}
+
+.cartao-produto:hover .btn-carrossel {
+    opacity: 1;
+}
+
+
+.btn-carrossel.prev { left: 10px; } /* Encosta a seta de voltar na esquerda */
+.btn-carrossel.next { right: 10px; } /* Encosta a seta de avançar na direita */

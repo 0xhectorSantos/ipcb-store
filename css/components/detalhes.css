@@ -1,0 +1,121 @@
+/* --- ESTILOS DA PÁGINA DE DETALHES --- */
+.produto-detalhe {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas iguais */
+    gap: 40px;
+    align-items: start;
+}
+
+/* Imagem do Produto */
+.detalhe-imagem img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    aspect-ratio: 520 / 693; /* Mantém a proporção das suas fotos! */
+    object-fit: cover;
+}
+
+/* Informações do Produto */
+.detalhe-info h2 {
+    font-size: 2.5em;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.preco-destaque {
+    font-size: 2.2em;
+    color: #0056b3;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.descricao {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.caracteristicas {
+    list-style-type: square;
+    padding-left: 20px;
+    margin-bottom: 35px;
+    color: #444;
+}
+
+.caracteristicas li {
+    margin-bottom: 10px;
+}
+
+/* Botões */
+.acoes-compra {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap; /* Caso o ecrã seja pequeno, os botões descem de linha */
+}
+
+.btn-adicionar {
+    background-color: #28a745; /* Verde para dar ideia de sucesso/compra */
+    color: white;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-adicionar:hover {
+    background-color: #218838;
+}
+
+.btn-voltar {
+    background-color: #f4f4f4;
+    color: #333;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    border: 1px solid #ddd;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.btn-voltar:hover {
+    background-color: #e0e0e0;
+}
+
+/* Faz as setas do carrossel aparecerem ao passar o rato na imagem de destaque */
+.detalhe-imagem:hover .btn-carrossel {
+    opacity: 1;
+}
+
+/* Opcional: Para garantir que o carrossel tenha os cantos arredondados na página de detalhes */
+.detalhe-imagem .carrossel {
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* --- MODO ESCURO DOS DETALHES --- */
+body.dark-theme .detalhe-info h2 { color: #f0f0f0; }
+body.dark-theme .preco-destaque { color: #4da6ff; }
+body.dark-theme .descricao, 
+body.dark-theme .caracteristicas { color: #ccc; }
+body.dark-theme .detalhe-imagem img { box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+body.dark-theme .btn-adicionar { background-color: #b33900; }
+body.dark-theme .btn-adicionar:hover { background-color: #8c2d00; }
+body.dark-theme .btn-voltar { background-color: #333; color: white; border-color: #555; }
+body.dark-theme .btn-voltar:hover { background-color: #444; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .produto-detalhe {
+        grid-template-columns: 1fr; /* Empilha a imagem em cima e o texto em baixo */
+    }
+}

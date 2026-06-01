@@ -1,0 +1,60 @@
+<header class="header-principal">
+  <!-- 3. O Botão do Menu Hambúrguer (Só aparece no telemóvel) -->
+  <button class="menu-hamburguer" id="btn-hamburguer">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- 1. O Menu de Navegação -->
+  <nav class="menu-navegacao    " id="menu-navegacao">
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="homem.html">Homem</a></li>
+      <li><a href="mulher.html">Mulher</a></li>
+      <li><a href="contactos.html">Contactos</a></li>
+      <li><a href="autores.html">Autor</a></li>
+    </ul>
+  </nav>
+
+  <!-- 2. A Logo -->
+  <div class="logo">
+    <a href="index.html"><h2>IPCB Store</h2></a>
+  </div>
+
+  <!-- 4. Ações à Direita (Carrinho e Tema) -->
+  <div class="header-acoes">
+
+    <div class="radio-ipcb">
+      <div class="radio-indicador">
+          <span class="piscar-dot"></span> RADIO
+      </div>
+      <audio id="ipcb-radio" loop>
+          <source src="audio/Lady_GTA_IPCB.mp3" type="audio/mpeg">
+      </audio>
+      
+      <button id="btn-radio" onclick="tocarRadio()" title="Tocar Rádio">▶</button>
+      
+      <input type="range" id="radio-volume" class="volume-slider oculto" min="0" max="1" step="0.05" value="0.5" oninput="ajustarVolume(this.value)">
+    </div>
+
+    <button id="theme-toggle" class="btn-tema">
+      <!-- Adicionámos a classe icone-escuro e icone-claro -->
+      <img
+        src="img/darkMode.svg"
+        class="icone-escuro"
+        alt="Mudar para escuro"
+      />
+      <img src="img/lightMode.svg" class="icone-claro" alt="Mudar para claro" />
+    </button>
+
+    <span>|</span>
+
+    <a href="carrinho.html" class="link-carrinho">
+      <img src="img/cart_light.svg" class="icone-claro" alt="" />
+      <img src="img/cart_dark.svg" class="icone-escuro" alt="" />
+      <span class="texto-carrinho">Carrinho</span>
+      <span id="contador-carrinho" class="badge-carrinho">0</span>
+    </a>
+  </div>
+</header>

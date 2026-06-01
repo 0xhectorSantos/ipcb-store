@@ -1,0 +1,105 @@
+/* --- ESTILOS DA PÁGINA DE CONTACTOS --- */
+.contactos-section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.contactos-section h2 {
+    text-align: center;
+    color: #0056b3;
+}
+
+.subtitulo {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #555;
+}
+
+.contactos-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas de tamanho igual */
+    gap: 40px;
+}
+
+/* Estilos do Formulário */
+.contactos-formulario, .contactos-info {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.grupo-input {
+    margin-bottom: 20px;
+}
+
+.grupo-input label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* O visual das caixas de texto */
+.grupo-input input, 
+.grupo-input textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit; /* Puxa a fonte do site */
+    box-sizing: border-box; /* Impede que o padding quebre a largura */
+}
+
+.btn-enviar {
+    background-color: #0056b3;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.btn-enviar:hover {
+    background-color: #004494;
+}
+
+/* Estilos do Mapa */
+.mapa-container {
+    margin-top: 20px;
+    border-radius: 5px;
+    overflow: hidden; /* Corta os cantos quadrados do iframe para ficarem arredondados */
+    border: 1px solid #ddd;
+}
+
+/* --- MODO ESCURO DOS CONTACTOS --- */
+body.dark-theme .contactos-section h2 { color: #4da6ff; }
+body.dark-theme .subtitulo { color: #aaa; }
+body.dark-theme .contactos-formulario, 
+body.dark-theme .contactos-info {
+    background-color: #2a2a2a;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+body.dark-theme .grupo-input label { color: #f0f0f0; }
+body.dark-theme .grupo-input input, 
+body.dark-theme .grupo-input textarea {
+    background-color: #1f1f1f;
+    border-color: #444;
+    color: white;
+}
+
+body.dark-theme .btn-enviar { background-color: #b33900; }
+body.dark-theme .btn-enviar:hover { background-color: #8c2d00; }
+body.dark-theme .mapa-container { border-color: #444; }
+
+/* Responsividade: No telemóvel as colunas ficam uma por baixo da outra */
+@media (max-width: 768px) {
+    .contactos-container {
+        grid-template-columns: 1fr;
+    }
+}

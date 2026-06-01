@@ -1,0 +1,233 @@
+/* --- LAYOUT BASE DO RODAPÉ --- */
+.footer-principal {
+    background-color: #2c3e50; /* Um azul/cinza muito escuro e elegante */
+    color: #ecf0f1; /* Letras quase brancas */
+    padding: 50px 0 0 0; /* Espaço apenas em cima */
+    margin-top: 50px;
+    font-size: 0.95em;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between; 
+    gap: 80px; 
+    width: 90%; /* ADICIONA ISTO para forçar o contentor a usar o ecrã todo */
+    max-width: 1600px; 
+    margin: 0 auto;
+    padding: 0 20px; /* Garante que as bordas não tocam no ecrã em portáteis pequenos */
+}
+
+/* Adicione esta regra nova logo abaixo para controlar a largura das colunas */
+.footer-coluna {
+    min-width: 200px; /* Mantém apenas esta regra */
+}
+
+
+.footer-coluna h3 {
+    color: #ffcc00; /* O amarelo IPCB para dar contraste */
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+/* Aquele tracinho amarelo elegante debaixo do título */
+.footer-coluna h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 40px;
+    height: 2px;
+    background-color: #ffcc00;
+}
+
+.footer-coluna p {
+    line-height: 1.6;
+    color: #bdc3c7;
+}
+
+/* Listas de Links e Contactos */
+.footer-coluna ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-coluna ul li {
+    margin-bottom: 12px;
+}
+
+.footer-coluna a {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+/* Ao passar o rato, o link fica branco e dá um saltinho para a direita */
+.footer-coluna a:hover {
+    color: #ffffff;
+    padding-left: 5px;
+}
+
+.contactos-lista li {
+    color: #bdc3c7;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+}
+
+/* --- BARRA INFERIOR DE COPYRIGHT --- */
+.footer-bottom {
+    background-color: #1a252f; /* Um tom ainda mais escuro para fechar a página */
+    text-align: center;
+    padding: 20px;
+    color: #95a5a6;
+    font-size: 0.9em;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+/* --- ESTILOS DA NEWSLETTER NO FOOTER --- */
+.footer-newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.footer-newsletter input {
+    padding: 12px;
+    border-radius: 5px;
+    border: none;
+    background-color: #34495e; /* Um tom ligeiramente mais claro que o fundo do footer */
+    color: white;
+    font-family: inherit;
+}
+
+.footer-newsletter input::placeholder {
+    color: #bdc3c7;
+}
+
+.footer-newsletter button {
+    background-color: #ffcc00; /* Amarelo IPCB */
+    color: #333;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.footer-newsletter button:hover {
+    background-color: #e6b800;
+    transform: translateY(-2px);
+}
+
+/* --- MODO ESCURO NA NEWSLETTER --- */
+body.dark-theme .footer-newsletter input {
+    background-color: #333;
+    border: 1px solid #444;
+}
+
+body.dark-theme .footer-newsletter button {
+    background-color: #4da6ff;
+    color: white;
+}
+
+/* --- MODO ESCURO --- */
+/* O rodapé já é escuro, por isso só precisamos de o integrar bem no tema preto absoluto */
+body.dark-theme .footer-principal { background-color: #1c1c1c; border-top: 1px solid #333; }
+body.dark-theme .footer-bottom { background-color: #111; }
+body.dark-theme .footer-coluna h3 { color: #4da6ff; }
+body.dark-theme .footer-coluna h3::after { background-color: #4da6ff; }
+
+/* --- RESPONSIVIDADE (TELEMÓVEIS E TABLETS) --- */
+/* --- RESPONSIVIDADE (TELEMÓVEIS E TABLETS) --- */
+@media (max-width: 850px) {
+    .footer-container {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 40px;
+    }
+    .footer-coluna {
+        flex: 1 1 250px; /* Permite crescer mas não encolher menos de 250px */
+        max-width: 100%;
+    }
+}
+
+/* Regras específicas para o seu ecrã de 412px e telemóveis em geral */
+@media (max-width: 600px) {
+    .footer-container {
+        flex-direction: column; /* Força o empilhamento vertical exato */
+        padding: 0 20px 20px 20px;
+        gap: 35px; /* Espaço uniforme entre as colunas */
+    }
+
+    .footer-coluna {
+        width: 100%;
+        max-width: 100%; /* Removemos as limitações do PC */
+        text-align: left; /* Mantém o texto elegante à esquerda */
+    }
+    
+    /* Repõe a linha amarela à esquerda em vez do centro */
+    .footer-coluna h3::after {
+        left: 0;
+        transform: none;
+    }
+
+    /* Formulário da Newsletter na vertical e a ocupar tudo */
+    .footer-newsletter {
+        width: 100%;
+    }
+
+    .footer-newsletter input, 
+    .footer-newsletter button {
+        width: 100%;
+        box-sizing: border-box; /* Impede que o input fuja do ecrã */
+    }
+}
+
+
+
+
+
+/* --- REDES SOCIAIS NA VERTICAL (4ª COLUNA) --- */
+.redes-sociais-lista {
+    display: flex;
+    flex-direction: column; /* Empilha os elementos na vertical */
+    gap: 12px; /* Espaço entre cada rede social */
+    margin-top: 15px;
+}
+
+.redes-sociais-lista a {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Espaço entre o ícone e o texto */
+    color: #bdc3c7; /* Cor do texto no modo escuro */
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.redes-sociais-lista img {
+    width: 24px; /* Tamanho pequeno e elegante para acompanhar o texto */
+    height: 24px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+/* Efeito ao passar o rato (Hover) */
+.redes-sociais-lista a:hover {
+    color: #ffcc00; /* Texto fica amarelo (cor do IPCB) */
+    transform: translateX(5px); /* Dá um pequeno salto para a direita */
+}
+
+.redes-sociais-lista a:hover img {
+    transform: scale(1.1); /* Ícone cresce ligeiramente */
+}

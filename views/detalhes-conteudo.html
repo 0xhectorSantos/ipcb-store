@@ -1,0 +1,38 @@
+<section class="produto-detalhe">
+
+    <article class="cartao-produto">
+
+        <div class="detalhe-imagem">
+            <div class="carrossel">
+                <!-- A caixa onde o JavaScript vai injetar as fotos -->
+                <div class="carrossel-imagens" id="detalhe-carrossel-container">
+                    <!-- As tags <img> vão entrar aqui automaticamente -->
+                </div>
+                
+                <!-- Botões do carrossel -->
+                <button class="btn-carrossel prev" onclick="moverCarrossel('detalhe-carrossel-container', -1)">&#10094;</button>
+                <button class="btn-carrossel next" onclick="moverCarrossel('detalhe-carrossel-container', 1)">&#10095;</button>
+            </div>
+        </div>
+        
+    </article>
+
+    <div class="detalhe-info">
+        <!-- Adicionados IDs para o JavaScript encontrar tudo -->
+        <h2 id="detalhe-titulo">Carregando produto...</h2>
+        <p class="preco-destaque" id="detalhe-preco">--,-- €</p>
+        
+        <p class="descricao" id="detalhe-desc">
+            Aguarde, a carregar as informações do produto...
+        </p>
+        
+        <ul class="caracteristicas" id="detalhe-caracteristicas">
+            <!-- Os itens da lista (<li>) vão entrar aqui por JavaScript -->
+        </ul>
+
+        <div class="acoes-compra">
+            <button class="btn-adicionar">Adicionar ao Carrinho</button>
+            <a href="index.html" class="btn-voltar">Voltar à Loja</a>
+        </div>
+    </div>
+</section>

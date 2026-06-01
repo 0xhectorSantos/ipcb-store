@@ -1,0 +1,80 @@
+/* --- ESTILOS DO BANNER --- */
+.banner {
+    background: linear-gradient(135deg, #0056b3, #00bfff);
+    color: white; height: 350px; margin: 20px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.banner-content h2 { font-size: 2.5em; margin-bottom: 10px; }
+.banner-content p { font-size: 1.2em; margin-bottom: 25px; }
+
+.btn-banner {
+    background-color: #ffcc00; color: #333; padding: 12px 25px;
+    text-decoration: none; font-weight: bold; border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+.btn-banner:hover { background-color: #e6b800; }
+
+/* Dark Mode do Banner */
+body.dark-theme .banner { background: linear-gradient(135deg, #1a2a40, #2c3e50); box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
+body.dark-theme .btn-banner { background-color: #b33900; color: white; }
+body.dark-theme .btn-banner:hover { background-color: #8c2d00; }
+
+/* --- ESTILOS DO BANNER (COM VÍDEO) --- */
+.banner {
+    position: relative; /* Muito importante: Serve de âncora para o vídeo não fugir */
+    height: 400px; /* Aumentei um bocadinho a altura para o vídeo respirar melhor */
+    margin: 20px; 
+    border-radius: 10px;
+    overflow: hidden; /* Corta o vídeo para não estragar os cantos arredondados */
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.banner-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz o vídeo preencher tudo perfeitamente, igual fizemos com as fotos! */
+    z-index: 1; /* Fica no fundo da pilha */
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Película preta com 50% de transparência */
+    z-index: 2; /* Fica no meio da pilha (em cima do vídeo, debaixo do texto) */
+}
+
+.banner-content {
+    position: relative;
+    z-index: 3; /* Fica no topo de tudo! */
+    padding: 20px;
+}
+
+/* Pode manter as regras que já tinha para o h2, p e .btn-banner aqui para baixo! */
+.banner-content h2 { font-size: 2.5em; margin-bottom: 10px; }
+.banner-content p { font-size: 1.2em; margin-bottom: 25px; }
+
+.btn-banner {
+    background-color: #ffcc00; color: #333; padding: 12px 25px;
+    text-decoration: none; font-weight: bold; border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+.btn-banner:hover { background-color: #e6b800; }
+
+/* Dark Mode do Banner - Agora só precisamos escurecer mais a película no modo escuro */
+body.dark-theme .banner { box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
+body.dark-theme .banner-overlay { background-color: rgba(0, 0, 0, 0.7); } /* Película mais escura (70%) */
+body.dark-theme .btn-banner { background-color: #b33900; color: white; }
+body.dark-theme .btn-banner:hover { background-color: #8c2d00; }

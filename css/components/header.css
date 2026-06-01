@@ -1,0 +1,362 @@
+/* --- LAYOUT BASE DO CABEÇALHO (COMPUTADOR) --- */
+.header-principal {
+  display: flex;
+  justify-content: space-between; /* Empurra Logo, Menu e Ações para os seus lugares */
+  align-items: center;
+  padding: 15px 40px;
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: relative; /* Essencial para o menu dropdown do telemóvel não fugir */
+  user-select: none;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-sizing: border-box; /* Essencial para o padding não esticar a barra além do ecrã */
+  transition: transform 0.3s ease-in-out;
+
+}
+
+/* Logo */
+.logo a {
+  text-decoration: none;
+}
+.logo h2 {
+  margin: 0;
+  color: #0056b3;
+  font-size: 1.8em;
+  white-space: nowrap;
+}
+
+/* Menu de Navegação Central */
+.menu-navegacao ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-navegacao a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: color 0.3s;
+}
+
+.menu-navegacao a:hover {
+  color: #0056b3;
+}
+
+/* Ações Direitas (Carrinho e Botão) */
+.header-acoes {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-acoes > span {
+  padding-right: 15px;
+}
+
+.link-carrinho {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+}
+
+.badge-carrinho {
+  background-color: #e63946;
+  color: white;
+  font-size: 0.8em;
+  padding: 2px 7px;
+  border-radius: 50%;
+  position: absolute;
+  top: -12px;
+  right: -15px;
+}
+
+.btn-tema {
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.btn-tema:hover {
+  transform: scale(1.1);
+}
+
+/* Botão Hambúrguer (Escondido no PC) */
+.menu-hamburguer {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 100; /* Fica sempre no topo */
+}
+
+/* As 3 barrinhas do hambúrguer */
+.menu-hamburguer span {
+  width: 100%;
+  height: 3px;
+  background-color: #333;
+  border-radius: 3px;
+  transition: all 0.3s ease; /* Para a animação do "X" */
+}
+
+/* --- ÍCONES DO TEMA --- */
+/* Estilo base para os ícones encaixarem perfeitamente no botão */
+/* --- ÍCONES DO TEMA --- */
+.btn-tema img {
+    width: 24px;
+    height: 24px;
+}
+
+/* 1. COMPORTAMENTO NO TEMA CLARO (Padrão) */
+.btn-tema .icone-claro {
+    display: none; /* Agora esta regra ganha! Esconde o ícone claro */
+}
+.btn-tema .icone-escuro {
+    display: block; /* Mostra o ícone escuro */
+    
+}
+
+.link-carrinho .icone-claro {
+    display: none; /* Agora esta regra ganha! Esconde o ícone claro */
+}
+.link-carrinho .icone-escuro {
+    display: block; /* Mostra o ícone escuro */
+    
+}
+
+/* 2. COMPORTAMENTO NO TEMA ESCURO */
+body.dark-theme .btn-tema .icone-claro {
+    display: block;
+}
+body.dark-theme .btn-tema .icone-escuro {
+    display: none;
+}
+
+body.dark-theme .link-carrinho .icone-claro {
+    display: block;
+}
+body.dark-theme .link-carrinho .icone-escuro {
+    display: none;
+}
+
+/* Estilo para a barrinha separadora | que adicionou */
+.header-acoes > span {
+    color: #ccc;
+    font-size: 1.2em;
+}
+
+/* --- MODO ESCURO DO CABEÇALHO --- */
+body.dark-theme .header-principal {
+  background-color: #2a2a2a;
+}
+body.dark-theme .logo h2 {
+  color: #4da6ff;
+}
+body.dark-theme .menu-navegacao a,
+body.dark-theme .link-carrinho {
+  color: #f0f0f0;
+}
+body.dark-theme .menu-navegacao a:hover {
+  color: #4da6ff;
+}
+body.dark-theme .menu-hamburguer span {
+  background-color: #f0f0f0;
+}
+
+/* --- RESPONSIVIDADE: O MENU HAMBÚRGUER (TELEMÓVEIS) --- */
+@media (max-width: 1150px) { 
+  .header-principal {
+    padding: 15px 20px;
+  }
+
+  /* Esconde o menu de navegação e prepara o "dropdown" */
+  .menu-navegacao {
+    position: absolute;
+    top: 100%; /* Fica exatamente colado por baixo do cabeçalho */
+    left: 0;
+    width: 100%;
+    background-color: white;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+
+    /* Truque para esconder suavemente */
+    transform: translateY(-20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 99;
+  }
+
+  body.dark-theme .menu-navegacao {
+    background-color: #2a2a2a;
+  }
+
+  /* Quando ativarmos esta classe no JavaScript, o menu desce! */
+  .menu-navegacao.ativo {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Coloca os links uns por baixo dos outros */
+  .menu-navegacao ul {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+  }
+
+  /* Esconde a palavra "Carrinho" e deixa só o ícone para poupar espaço */
+  .texto-carrinho {
+    display: none;
+  }
+
+  /* Mostra o botão Hambúrguer! */
+  .menu-hamburguer {
+    display: flex;
+  }
+
+  /* Animação: Transforma as 3 barras num "X" quando está ativo */
+  .menu-hamburguer.ativo span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 6px);
+  }
+  .menu-hamburguer.ativo span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-hamburguer.ativo span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -8px);
+  }
+}
+
+
+
+/* --- NOVO DESIGN DA RÁDIO --- */
+.radio-ipcb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #f1f3f5; /* Um cinza super claro e elegante */
+    padding: 6px 15px;
+    border-radius: 20px; /* Bordas bem arredondadas */
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #333;
+    border: 1px solid #e0e0e0;
+}
+
+/* A bolinha vermelha a piscar */
+.radio-indicador {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.piscar-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #ff3b30; /* Vermelho vivo */
+    border-radius: 50%;
+    animation: piscar 1.5s infinite;
+}
+
+@keyframes piscar {
+    50% { opacity: 0.3; }
+}
+
+/* O botão de Play/Pause limpo */
+#btn-radio {
+    background: none;
+    border: none;
+    color: #003366; /* O azul do IPCB */
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+#btn-radio:hover {
+    transform: scale(1.1);
+}
+
+/* --- MAGIA DO VOLUME --- */
+.volume-slider {
+    width: 60px;
+    cursor: pointer;
+    transition: opacity 0.3s ease, width 0.3s ease, margin 0.3s ease;
+}
+
+/* Classe que esconde o volume suavemente */
+.volume-slider.oculto {
+    opacity: 0;
+    width: 0;
+    margin-left: -10px;
+    pointer-events: none; /* Impede cliques acidentais quando invisível */
+}
+
+/* --- MODO ESCURO --- */
+body.dark-theme .radio-ipcb {
+    background-color: #2a2a2a;
+    border-color: #444;
+    color: #eee;
+}
+body.dark-theme #btn-radio {
+    color: #4da6ff;
+}
+
+/* =========================================
+   MODO ULTRA-COMPACTO (Ecrãs menores que 450px)
+   ========================================= */
+@media (max-width: 530px) {
+    /* 1. Reduzir as margens interiores do cabeçalho ao mínimo */
+    .header-principal {
+        padding: 10px 15px;
+    }
+
+    /* 2. Logótipo: Diminuir a fonte e PROIBIR a quebra de linha */
+    .logo h2 {
+        font-size: 1.2rem;
+        white-space: nowrap; /* A magia que impede de ficar em 2 linhas! */
+    }
+
+    /* 3. Reduzir o espaço entre os botões do lado direito */
+    .header-acoes {
+        gap: 10px;
+    }
+
+    /* 4. Rádio: Esconder texto/bolinha e deixar apenas o botão Play redondo */
+    .radio-indicador {
+        display: none; 
+    }
+    .radio-ipcb {
+        padding: 5px 10px;
+        gap: 0; /* Remove espaço extra */
+        border-radius: 50%; /* Transforma num círculo perfeito */
+    }
+
+    /* 5. Esconder o separador "|" para ganhar mais uns pixeis preciosos */
+    .header-acoes > span {
+        display: none;
+    }
+}
+
+.header-oculto {
+    transform: translateY(-100%); /* Puxa a barra para cima, escondendo-a totalmente */
+}
