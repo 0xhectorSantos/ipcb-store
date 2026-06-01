@@ -102,3 +102,79 @@ body.dark-theme .btn-comprar:hover { background-color: #8c2d00; }
 
 .btn-carrossel.prev { left: 10px; } /* Encosta a seta de voltar na esquerda */
 .btn-carrossel.next { right: 10px; } /* Encosta a seta de avançar na direita */
+
+/* =========================================
+   ESTILOS DOS FILTROS (BOTÕES) 
+   ========================================= */
+.filtros-produtos {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap; /* Garante que não parte o layout no telemóvel */
+}
+
+.btn-filtro {
+    background-color: transparent;
+    color: #333;
+    border: 2px solid #0056b3; /* O Azul do IPCB */
+    padding: 8px 24px;
+    border-radius: 25px; /* Formato elegante de pílula */
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-filtro:hover {
+    background-color: #f0f8ff;
+}
+
+/* O botão que está selecionado no momento */
+.btn-filtro.ativo {
+    background-color: #0056b3;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 86, 179, 0.3);
+}
+
+/* --- MODO ESCURO --- */
+body.dark-theme .btn-filtro {
+    color: #f0f0f0;
+    border-color: #4da6ff;
+}
+body.dark-theme .btn-filtro:hover {
+    background-color: #1a334d;
+}
+body.dark-theme .btn-filtro.ativo {
+    background-color: #4da6ff;
+    color: #111;
+}
+/* =========================================
+   RESPONSIVIDADE DOS FILTROS (Telemóvel e Tablets)
+   ========================================= */
+
+/* Para ecrãs de Tablet e Telemóveis grandes (até 768px) */
+@media (max-width: 768px) {
+    .filtros-produtos {
+        gap: 10px; /* Reduz o espaço entre os botões */
+        margin-bottom: 25px; /* Menos margem no telemóvel poupa espaço de ecrã */
+    }
+
+    .btn-filtro {
+        padding: 6px 18px; /* Botões um pouco mais finos e curtos */
+        font-size: 0.9rem; /* Letra ligeiramente mais pequena */
+    }
+}
+
+/* Para ecrãs de Telemóveis pequenos / Modo Ultra-Compacto (até 450px) */
+@media (max-width: 450px) {
+    .filtros-produtos {
+        gap: 8px;
+    }
+
+    .btn-filtro {
+        padding: 5px 14px; /* Botões bem mais compactos */
+        font-size: 0.8rem; /* Fonte ajustada para caberem os três lado a lado */
+        border-width: 1px; /* Linha mais fina para não pesar visualmente */
+    }
+}

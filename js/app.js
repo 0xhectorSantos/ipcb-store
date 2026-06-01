@@ -165,18 +165,26 @@ function carregarDadosDoProduto() {
 // Adicionámos o parâmetro (limite). Se não passarmos nenhum número, ele mostra tudo.
 // --- FUNÇÃO PARA GERAR GRELHAS ESPECÍFICAS ---
 // Agora recebe: ID do contentor, ponto de início e ponto de fim
-function renderizarGrelhaProdutos(idContentor, inicio, fim) {
+// --- FUNÇÃO PARA GERAR GRELHAS ESPECÍFICAS (COM SUPORTE A FILTROS) ---
+function renderizarGrelhaProdutos(idContentor, inicio, fim, lista = produtosIPCB) {
     const contentor = document.getElementById(idContentor);
-    
     if (!contentor) return; 
 
     contentor.innerHTML = '';
+    const produtosParaMostrar = lista.slice(inicio, fim);
 
-    // A MÁGICA: O slice corta a lista exatamente onde pedimos!
-    const produtosParaMostrar = produtosIPCB.slice(inicio, fim);
+    // NOVIDADE: Encontra a <section> que envolve esta grelha
+    const seccaoPai = contentor.closest('.lista-produtos');
+
+    // Se o filtro deixou esta grelha sem produtos, esconde a secção e o título!
+    if (produtosParaMostrar.length === 0) {
+        if (seccaoPai) seccaoPai.style.display = 'none';
+        return; // Pára a execução aqui
+    } else {
+        if (seccaoPai) seccaoPai.style.display = 'block'; // Garante que volta a aparecer
+    }
 
     produtosParaMostrar.forEach(produto => {
-        
         let imagensHTML = '';
         produto.imagens.forEach(imgSrc => {
             imagensHTML += `<img src="${imgSrc}" alt="${produto.titulo}" />`;
@@ -188,22 +196,15 @@ function renderizarGrelhaProdutos(idContentor, inicio, fim) {
                 <div class="carrossel-imagens" id="fotos-prod-${produto.id}-${idContentor}">
                   ${imagensHTML}
                 </div>
-
-                <button class="btn-carrossel prev" onclick="moverCarrossel('fotos-prod-${produto.id}-${idContentor}', -1)">
-                  &#10094;
-                </button>
-                <button class="btn-carrossel next" onclick="moverCarrossel('fotos-prod-${produto.id}-${idContentor}', 1)">
-                  &#10095;
-                </button>
+                <button class="btn-carrossel prev" onclick="moverCarrossel('fotos-prod-${produto.id}-${idContentor}', -1)">&#10094;</button>
+                <button class="btn-carrossel next" onclick="moverCarrossel('fotos-prod-${produto.id}-${idContentor}', 1)">&#10095;</button>
               </div>
-
               <h4>${produto.titulo}</h4>
               <p>${produto.descricao}</p>
               <span class="preco">${produto.preco}</span>
               <a href="detalhes.html?id=${produto.id}" class="btn-comprar">Ver Detalhes</a>
             </article>
         `;
-
         contentor.innerHTML += cartaoHTML;
     });
 }
@@ -234,6 +235,38 @@ function configurarFormularioContacto() {
             window.location.href = `mailto:${emailDestino}?subject=${assuntoFormatado}&body=${corpoFormatado}`;
         });
     }
+}
+
+
+
+/* =========================================
+   SISTEMA DE FILTRAGEM (Escalável)
+   ========================================= */
+function filtrarProdutos(evento, categoriaEscolhida) {
+    const botoes = document.querySelectorAll('.btn-filtro');
+    botoes.forEach(botao => botao.classList.remove('ativo'));
+    evento.currentTarget.classList.add('ativo');
+
+    let listaFiltrada = [];
+
+    if (categoriaEscolhida === 'todos') {
+        listaFiltrada = produtosIPCB;
+    } else {
+        listaFiltrada = produtosIPCB.filter(produto => produto.categoria === categoriaEscolhida);
+    }
+
+    // A MÁGICA: Em vez de tentarmos adivinhar qual grelha preencher, 
+    // enviamos a lista cortada para o distribuidor central!
+    distribuirProdutosPelasGrelhas(listaFiltrada); 
+}
+
+// --- FUNÇÃO CENTRAL DISTRIBUIDORA ---
+function distribuirProdutosPelasGrelhas(lista) {
+    // Nota: Corrigi os números do slice para os produtos não se repetirem nas grelhas 3 e 4
+    renderizarGrelhaProdutos('contentor-grelha', 0, 4, lista);
+    renderizarGrelhaProdutos('contentor-grelha-2', 4, 8, lista);
+    renderizarGrelhaProdutos('contentor-grelha-3', 8, 12, lista);
+    renderizarGrelhaProdutos('contentor-grelha-4', 12, 16, lista);
 }
 
 
@@ -354,19 +387,28 @@ if (document.getElementById('banner-placeholder')) {
 //     carregarView('grelha3-placeholder', 'views/grelha3.html');
 // }
 
+// if (document.getElementById('grelha-placeholder')) {
+//     carregarView('grelha-placeholder', 'views/grelha.html');
+    
+//     setTimeout(() => {
+//         // Grelha 1 (ex: Destaques) -> Pega os produtos da posição 0 até à 4
+//         renderizarGrelhaProdutos('contentor-grelha', 0, 4); 
+        
+//         // Se tivesse uma segunda grelha (ex: Novidades) -> Pegava da 4 até à 8
+//         renderizarGrelhaProdutos('contentor-grelha-2', 4, 8); 
+
+//         renderizarGrelhaProdutos('contentor-grelha-3', 4, 8); 
+
+//         renderizarGrelhaProdutos('contentor-grelha-4', 4, 8); 
+//     }, 100);
+// }
+
 if (document.getElementById('grelha-placeholder')) {
     carregarView('grelha-placeholder', 'views/grelha.html');
     
     setTimeout(() => {
-        // Grelha 1 (ex: Destaques) -> Pega os produtos da posição 0 até à 4
-        renderizarGrelhaProdutos('contentor-grelha', 0, 4); 
-        
-        // Se tivesse uma segunda grelha (ex: Novidades) -> Pegava da 4 até à 8
-        renderizarGrelhaProdutos('contentor-grelha-2', 4, 8); 
-
-        renderizarGrelhaProdutos('contentor-grelha-3', 4, 8); 
-
-        renderizarGrelhaProdutos('contentor-grelha-4', 4, 8); 
+        // Agora, no arranque da página, chamamos o Distribuidor com a base de dados inteira
+        distribuirProdutosPelasGrelhas(produtosIPCB);
     }, 100);
 }
 
